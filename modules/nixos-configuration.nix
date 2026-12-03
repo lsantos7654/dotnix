@@ -12,6 +12,7 @@ let
     nixos.kwin
     nixos.inputactions
     nixos.user
+    nixos.claude-code
   ];
 in
 {

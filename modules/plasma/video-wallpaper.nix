@@ -7,10 +7,9 @@
         cp -r ${pkgs.fetchFromGitHub {
           owner = "luisbocanegra";
           repo = "plasma-smart-video-wallpaper-reborn";
-          rev = "3e136a0c54e6fdb2b5de1354d17ddd474607d2d1";
-          hash = "sha256-qXEzT/ZWzvFLbs82DONdgthl7RwqHJMeWW7/HtqJZ+I=";
+          rev = "74f6fd5eb8f98aeacfe8bbf5ad3b3b1f1ba74021"; # v2.17.0
+          hash = "sha256-ACMu7/5IrF4+uLyE7AbIlicUWTuKpZAVz9B2VwXnxl0=";
         }}/package $out/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn
-        chmod 755 $out/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/contents/ui/tools/gdbus_get_signal.sh
       '')
       pkgs.qt6.qtmultimedia
     ];

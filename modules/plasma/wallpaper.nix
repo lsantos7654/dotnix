@@ -9,7 +9,7 @@
       General = {
         VideoUrls = builtins.toJSON [
           {
-            filename = "file://${wallpaperDir}/videos/${activeVideo}.mp4";
+            filename = "file://${wallpaperDir}/videos/${activeVideo}.webm"; # VP9: hardware-decoded by Asahi AVD
             enabled = true;
             loop = true;
           }
@@ -25,8 +25,8 @@
     home.file."wallpapers/left.jpg".source = ../../wallpapers/left.jpg;
     home.file."wallpapers/center.jpg".source = ../../wallpapers/center.jpg;
     home.file."wallpapers/right.jpg".source = ../../wallpapers/right.jpg;
-    home.file."wallpapers/videos/forest.mp4".source = ../../wallpapers/videos/forest.mp4;
-    home.file."wallpapers/videos/milky-way.mp4".source = ../../wallpapers/videos/milky-way.mp4;
+    home.file."wallpapers/videos/forest.webm".source = ../../wallpapers/videos/forest.webm;
+    home.file."wallpapers/videos/milky-way.webm".source = ../../wallpapers/videos/milky-way.webm;
     home.file."wallpapers/videos/forest-preview.jpg".source = ../../wallpapers/videos/forest-preview.jpg;
     home.file."wallpapers/videos/milky-way-preview.jpg".source = ../../wallpapers/videos/milky-way-preview.jpg;
 

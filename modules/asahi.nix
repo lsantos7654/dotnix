@@ -15,6 +15,10 @@
 
     hardware.asahi.enable = true;
 
+    # Apple Video Decoder: hardware VP9/AV1 decode (default free codecs),
+    # exposed to apps (Qt Multimedia, browsers, mpv) through VA-API.
+    hardware.asahi.avd.vaapi-support = true;
+
     services.envfs.enable = true;
 
     programs.nix-ld = {

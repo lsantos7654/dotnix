@@ -5,15 +5,19 @@
     wallpaperDir = "${config.home.homeDirectory}/wallpapers";
     videoPlugin = "luisbocanegra.smart.video.wallpaper.reborn";
     activeVideo = "forest"; # change to "milky-way" to switch
+    # VP9: hardware-decoded by Asahi AVD
+    videoEntry = {
+      filename = "file://${wallpaperDir}/videos/${activeVideo}.webm";
+      enabled = true;
+      loop = true;
+    };
     videoPluginConfig = {
       General = {
-        VideoUrls = builtins.toJSON [
-          {
-            filename = "file://${wallpaperDir}/videos/${activeVideo}.webm"; # VP9: hardware-decoded by Asahi AVD
-            enabled = true;
-            loop = true;
-          }
-        ];
+        # Same video listed twice on purpose: with a single video the plugin
+        # falls back to Qt's built-in loop, which flashes black on every
+        # restart. Two entries make it a slideshow, so it crossfades the
+        # clip's end into its own start (CrossfadeDuration) instead.
+        VideoUrls = builtins.toJSON [ videoEntry videoEntry ];
         Volume = 0.0;
         ResumeLastVideo = false;
         CrossfadeEnabled = true;

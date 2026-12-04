@@ -27,16 +27,19 @@
           }
           "org.kde.plasma.panelspacer"
           {
-            plasmusicToolbar = {
-              settings = {
-                General = {
-                  iconInPanel = false;
-                  playPauseControlInPanel = false;
-                  skipBackwardControlInPanel = false;
-                  skipForwardControlInPanel = false;
-                };
-              };
+            # Generic widget form (not plasmusicToolbar = ...) because only it
+            # passes extraConfig through. extraConfig runs against the widget in
+            # the panel layout script, so the global shortcut survives panel
+            # recreation instead of being tied to a changing applet ID.
+            name = "plasmusic-toolbar";
+            config.General = {
+              iconInPanel = false;
+              playPauseControlInPanel = false;
+              skipBackwardControlInPanel = false;
+              skipForwardControlInPanel = false;
             };
+            # Super+\ toggles the popup (JS string "Meta+\\" = Meta+Backslash)
+            extraConfig = ''(widget) => { widget.globalShortcut = "Meta+\\"; }'';
           }
           {
             digitalClock = {

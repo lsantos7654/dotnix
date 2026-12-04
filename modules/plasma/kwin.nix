@@ -14,13 +14,13 @@ let
   }:
   stdenv.mkDerivation {
     pname = "inputactions-kwin";
-    version = "0.9.0.0";
+    version = "0.9.2.1";
 
     src = fetchFromGitHub {
       owner = "InputActions";
       repo = "kwin";
-      rev = "4c672d124b2bc3e36909570492ec6f3b18915158";
-      hash = "sha256-CxWRjBRZ8ZFTUGZpTnLFnguGRz2xkxYzAXYuGW9b7vQ=";
+      rev = "f61770a60682d1ffb31010f210457cf4ff5228a0"; # v0.9.2.1
+      hash = "sha256-lejHS6jhWqnUXjiGmd4jFQNduXrcsFcErT/fridt0uc=";
       fetchSubmodules = true;
     };
 

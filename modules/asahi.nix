@@ -1,14 +1,14 @@
 { inputs, ... }:
 {
-  # NOTE: Rebuilding this configuration requires --impure so the apple-silicon
-  # module can auto-detect the peripheral firmware on the ESP (/boot/asahi):
-  #   sudo nixos-rebuild switch --flake .#asahi --impure
+  # Peripheral firmware is loaded from the ESP (/boot/vendorfw) at boot time,
+  # so no --impure is needed:
+  #   sudo nixos-rebuild switch --flake .#asahi
   flake.modules.nixos.asahi = { pkgs, ... }: {
     imports = [ inputs.apple-silicon.nixosModules.apple-silicon-support ];
 
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = false;
-    boot.kernelParams = [ "apple_dcp.show_notch=1" ];
+    boot.kernelParams = [ "appledrm.show_notch=1" ];
 
     zramSwap.enable = true;
     zramSwap.memoryPercent = 50;

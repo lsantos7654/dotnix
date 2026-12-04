@@ -31,6 +31,8 @@
   {
     programs.firefox = {
       enable = true;
+      # Keep legacy profile location (HM 26.05 changed default to XDG config dir)
+      configPath = ".mozilla/firefox";
       profiles.default = {
         id = 0;
         isDefault = true;
